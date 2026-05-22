@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Rincón del Polín - Portal Corporativo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .navbar {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #dee2e6;
+            margin-bottom: 30px;
+        }
+
+        .navbar .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            color: #2c302e;
+        }
+
+        .navbar .logo .accent-text {
+            color: #1b4d3e;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .login-link {
+            color: #1b4d3e;
+        }
+
+        .login-link:hover {
+            color: #12352b;
+        }
+
+        .logout-link {
+            color: #dc3545;
+        }
+
+        .logout-link:hover {
+            color: #a71d2a;
+        }
+
+        .welcome-container {
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .hero-image-box {
+            width: 100%;
+            height: 320px;
+            background-color: #1b4d3e;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .hero-overlay {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+        }
+
+        .hero-overlay h2 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin-bottom: 6px;
+        }
+
+        .hero-overlay p {
+            color: #dae5e1;
+            font-size: 1rem;
+        }
+
+        .action-box {
+            background: #ffffff;
+            padding: 45px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .action-box h1 {
+            font-size: 1.8rem;
+            color: #2c302e;
+            margin-bottom: 12px;
+        }
+
+        .action-box p {
+            color: #6c757d;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto 35px auto;
+            line-height: 1.6;
+        }
+
+        .btn-buy {
+            display: inline-block;
+            background-color: #1b4d3e;
+            color: #ffffff;
+            padding: 16px 45px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(27, 77, 62, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .btn-buy:hover {
+            background-color: #12352b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(27, 77, 62, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">EL RINCÓN DEL <span class="accent-text">POLÍN</span></div>
+        
+        <nav class="nav-links">
+            <div id="menu-anonimo">
+                <a href="/login" class="login-link">Iniciar Sesión</a> / 
+                <a href="/login" class="login-link">Registrarse</a>
+            </div>
+            <div id="menu-logueado" style="display: none;">
+                <a href="/admin" id="btn-secreto-admin" style="background-color: #343a40; color: white; padding: 6px 12px; border-radius: 4px; margin-right: 15px; display: none;">Panel Control</a>
+                
+                <span style="font-size: 0.9rem; color: #6c757d; font-weight: bold;" id="user-display"></span>
+                <a href="/logout" class="logout-link" style="margin-left: 15px;">Cerrar Sesión</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="welcome-container">
+        <section class="hero-image-box">
+            <div class="hero-overlay">
+                <h2>Nuestra Fábrica, Tu Respaldo</h2>
+                <p>Producción directa de polines con altos estándares de resistencia.</p>
+            </div>
+        </section>
+
+        <section class="action-box">
+            <h1>¡Bienvenido a nuestro Portal Corporativo!</h1>
+            <p>Explora nuestro catálogo de polines seleccionados. Recuerda que para configurar dimensiones exactas, recargos por impregnado y agendar tus retiros, debes contar con una cuenta activa de empresa.</p>
+            
+            <a href="/catalogo" class="btn-buy">COMPRAR POLINES</a>
+        </section>
+    </main>
+
+    <script>
+        fetch('/api/sesion-activa')
+            .then(res => res.json())
+            .then(data => {
+                if (data.logueado) {
+                    document.getElementById('menu-anonimo').style.display = 'none';
+                    document.getElementById('menu-logueado').style.display = 'block';
+                    document.getElementById('user-display').textContent = data.email;
+
+                    if (data.rol === 'admin') {
+                        document.getElementById('btn-secreto-admin').style.display = 'inline-block';
+                    }
+                }
+            });
+    </script>
+
+</body>
+</html>

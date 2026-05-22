@@ -1,0 +1,106 @@
+/* --- PANTALLA DE BIENVENIDA (PORTAL) --- */
+.navbar {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #dee2e6;
+    margin-bottom: 30px;
+}
+
+.navbar .logo {
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #2c302e;
+}
+
+.logout-link {
+    color: #dc3545;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.welcome-main {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* El contenedor de la foto de la fábrica */
+.hero-image-container {
+    width: 100%;
+    height: 350px;
+    background-color: #1b4d3e; /* Fondo Verde Pino por defecto si no hay foto */
+    background-image: url('fabrica.jpg'); /* Nombre de tu futura foto */
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.7));
+    display: flex;
+    align-items: flex-end;
+    padding: 30px;
+}
+
+.hero-text h2 {
+    color: #ffffff;
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.hero-text p {
+    color: #e9ecef;
+    font-size: 1rem;
+}
+
+/* Caja del botón de compra */
+.welcome-box {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.welcome-box h1 {
+    font-size: 2rem;
+    color: #2c302e;
+    margin-bottom: 15px;
+}
+
+.welcome-box p {
+    color: #6c757d;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+    line-height: 1.6;
+}
+
+/* Botón Comprar Polines de Alto Impacto */
+.btn-shop-now {
+    display: inline-block;
+    background-color: #1b4d3e;
+    color: #ffffff;
+    padding: 18px 40px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(27, 77, 62, 0.3);
+    transition: all 0.2s;
+}
+
+.btn-shop-now:hover {
+    background-color: #12352b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(27, 77, 62, 0.4);
+}

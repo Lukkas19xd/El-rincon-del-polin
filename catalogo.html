@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - El Rincón del Polín</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .navbar {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #dee2e6;
+            margin-bottom: 30px;
+        }
+
+        .navbar .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #2c302e;
+        }
+
+        .navbar .logo .accent-text {
+            color: #1b4d3e;
+        }
+
+        .back-link {
+            color: #6c757d;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .product-container {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            padding: 40px;
+            gap: 40px;
+        }
+
+        .product-image-box {
+            flex: 1;
+            min-width: 300px;
+            background-color: #e9ecef;
+            border-radius: 6px;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-weight: 700;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        .product-details-box {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-details-box h1 {
+            font-size: 2rem;
+            color: #2c302e;
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            color: #6c757d;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .config-group {
+            margin-bottom: 20px;
+        }
+
+        .config-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #495057;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .config-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            background-color: #ffffff;
+        }
+
+        .radio-tile-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .radio-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .radio-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .radio-label {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            background-color: #ffffff;
+        }
+
+        .radio-container input:checked + .radio-label {
+            background-color: #1b4d3e;
+            color: #ffffff;
+            border-color: #1b4d3e;
+        }
+
+        .price-box {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+            margin-bottom: 25px;
+        }
+
+        .price-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            font-weight: 700;
+        }
+
+        .price-value {
+            font-size: 2.2rem;
+            color: #1b4d3e;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            background-color: #343a40;
+            color: #ffffff;
+            padding: 16px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #212529;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">EL RINCÓN DEL <span class="accent-text">POLÍN</span></div>
+        <a href="/bienvenida" class="back-link">← Volver</a>
+    </header>
+
+    <main class="product-container">
+        <div class="product-image-box">
+            <span>[ FOTO DEL POLÍN ]</span>
+        </div>
+
+        <div class="product-details-box">
+            <h1>Polín de Madera Calibrado</h1>
+            <p class="product-description">Polines seleccionados de pino radiata, ideales para cercados agrícolas, viñedos, soportes estructurales y paisajismo.</p>
+
+            <div class="config-group">
+                <label for="medida">Seleccione Dimensión (Pulgadas x Metros)</label>
+                <select id="medida">
+                    <option value="3000" data-base="3000">3" a 4" x 2.44 metros</option>
+                    <option value="4500" data-base="4500">4" a 5" x 2.44 metros</option>
+                    <option value="6000" data-base="6000">5" a 6" x 3.00 metros</option>
+                </select>
+            </div>
+
+            <div class="config-group">
+                <label>Tratamiento de la Madera</label>
+                <div class="radio-tile-group">
+                    <div class="radio-container">
+                        <input type="radio" id="imp-no" name="impregnado" value="no" checked>
+                        <label for="imp-no" class="radio-label">Natural</label>
+                    </div>
+                    <div class="radio-container">
+                        <input type="radio" id="imp-si" name="impregnado" value="si">
+                        <label for="imp-si" class="radio-label">Impregnado</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="price-box">
+                <div class="price-label">Precio Unitario Neto</div>
+                <div class="price-value" id="total-price">$3.000</div>
+            </div>
+
+            <a href="/checkout" class="btn-add-cart">Siguiente: Agendar Retiro</a>
+        </div>
+    </main>
+
+    <script>
+        const selectMedida = document.getElementById('medida');
+        const radioNo = document.getElementById('imp-no');
+        const radioSi = document.getElementById('imp-si');
+        const displayPrecio = document.getElementById('total-price');
+
+        function calcularPrecio() {
+            const opcionSeleccionada = selectMedida.options[selectMedida.selectedIndex];
+            let precio = parseInt(opcionSeleccionada.getAttribute('data-base'));
+
+            if (radioSi.checked) {
+                precio = Math.round(precio * 1.35);
+            }
+
+            displayPrecio.textContent = '$' + precio.toLocaleString('es-CL');
+        }
+        
+        selectMedida.addEventListener('change', calcularPrecio);
+        radioNo.addEventListener('change', calcularPrecio);
+        radioSi.addEventListener('change', calcularPrecio);
+        
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Retiro - El Rincón del Polín</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .navbar {
+            width: 100%;
+            max-width: 650px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #dee2e6;
+            margin-bottom: 30px;
+        }
+
+        .navbar .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #2c302e;
+        }
+
+        .navbar .logo .accent-text {
+            color: #1b4d3e;
+        }
+
+        .checkout-box {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            max-width: 650px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: #1b4d3e;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #495057;
+            text-transform: uppercase;
+        }
+
+        .input-group input, .input-group select {
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            background-color: #ffffff;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #1b4d3e;
+        }
+
+        .btn-confirm {
+            width: 100%;
+            background-color: #1b4d3e;
+            color: #ffffff;
+            padding: 16px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-confirm:hover {
+            background-color: #12352b;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">EL RINCÓN DEL <span class="accent-text">POLÍN</span></div>
+        <a href="/catalogo" style="color: #6c757d; text-decoration: none; font-weight: 700; font-size: 0.9rem;">← Volver</a>
+    </header>
+
+    <main class="checkout-box">
+        <h2>Coordinación de Retiro</h2>
+        <p class="subtitle">Selecciona el bloque de tiempo en el que tu camión se presentará en nuestro local para cargar el stock.</p>
+
+        <form action="/confirmar-pedido" method="POST">
+            
+            <div class="input-group">
+                <label for="fecha">Fecha de Retiro</label>
+                <input type="date" id="fecha" name="fechaRetiro" required>
+            </div>
+
+            <div class="input-group">
+                <label for="hora">Bloque Horario Estimado</label>
+                <select id="hora" name="horaRetiro" required>
+                    <option value="">-- Seleccione un bloque --</option>
+                    <option value="09:00 a 11:00 (Mañana)">09:00 a 11:00 hrs (Bloque AM 1)</option>
+                    <option value="11:00 a 13:00 (Mañana)">11:00 a 13:00 hrs (Bloque AM 2)</option>
+                    <option value="15:00 a 17:00 (Tarde)">15:00 a 17:00 hrs (Bloque PM 1)</option>
+                    <option value="17:00 a 18:30 (Tarde)">17:00 a 18:30 hrs (Bloque PM 2)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-confirm">Confirmar y Notificar Local</button>
+        </form>
+    </main>
+
+    <script>
+        const inputFecha = document.getElementById('fecha');
+        const hoy = new Date().toISOString().split('T')[0];
+        inputFecha.min = hoy;
+    </script>
+
+</body>
+</html>

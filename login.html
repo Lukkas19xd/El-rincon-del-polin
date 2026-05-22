@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Clientes - El Rincón del Polín</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .header-logo { margin-top: 30px; margin-bottom: 30px; text-align: center; }
+        .header-logo h1 { font-size: 2.2rem; letter-spacing: 2px; color: #2c302e; }
+        .header-logo .accent-text { color: #1b4d3e; }
+
+        .login-container {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            max-width: 500px;
+            width: 100%;
+            padding: 35px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #dee2e6;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #6c757d;
+            text-align: center;
+        }
+        .tab-btn.active {
+            color: #1b4d3e;
+            border-bottom: 3px solid #1b4d3e;
+        }
+
+        .form-section { display: none; }
+        .form-section.active { display: block; }
+
+        .subtitle { font-size: 0.9rem; color: #6c757d; margin-bottom: 20px; text-align: center; }
+        .input-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+        .input-group label { font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: #495057; }
+        .input-group input { padding: 11px; border: 1px solid #ced4da; border-radius: 4px; font-family: inherit; font-size: 0.95rem; }
+        .input-group input:focus { outline: none; border-color: #1b4d3e; }
+
+        button.btn-submit {
+            width: 100%; padding: 14px; border: none; border-radius: 4px;
+            font-family: inherit; font-weight: 700; font-size: 1rem;
+            cursor: pointer; background-color: #1b4d3e; color: #ffffff;
+            margin-top: 10px; transition: background-color 0.2s;
+        }
+        button.btn-submit:hover { background-color: #12352b; }
+        .back-home { display: block; text-align: center; margin-top: 20px; color: #6c757d; text-decoration: none; font-size: 0.9rem; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <header class="header-logo">
+        <h1>EL RINCÓN DEL <span class="accent-text">POLÍN</span></h1>
+    </header>
+
+    <main class="login-container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('login-form')">Iniciar Sesión</button>
+            <button class="tab-btn" onclick="switchTab('register-form')">Registrar Empresa</button>
+        </div>
+
+        <section id="login-form" class="form-section active">
+            <p class="subtitle">Ingresa al portal B2B de tu empresa</p>
+            <form action="/login" method="POST">
+                <div class="input-group">
+                    <label for="login-email">Correo Corporativo</label>
+                    <input type="email" id="login-email" name="email" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <button type="submit" class="btn-submit">Ingresar</button>
+            </form>
+        </section>
+
+        <section id="register-form" class="form-section">
+            <p class="subtitle">Crea una cuenta corporativa para agendar retiros</p>
+            <form action="/registro" method="POST">
+                <div class="input-group">
+                    <label for="razon_social">Razón Social / Nombre Empresa</label>
+                    <input type="text" id="razon_social" name="razon_social" required>
+                </div>
+                <div class="input-group">
+                    <label for="rut">RUT Empresa</label>
+                    <input type="text" id="rut" name="rut" placeholder="12.345.678-9" required>
+                </div>
+                <div class="input-group">
+                    <label for="nombre_contacto">Nombre de Contacto</label>
+                    <input type="text" id="nombre_contacto" name="nombre_contacto" required>
+                </div>
+                <div class="input-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="text" id="telefono" name="telefono" placeholder="+569..." required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-email">Correo Electrónico</label>
+                    <input type="email" id="reg-email" name="email" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-password">Contraseña de Acceso</label>
+                    <input type="password" id="reg-password" name="password" required>
+                </div>
+                <button type="submit" class="btn-submit">Registrar Empresa</button>
+            </form>
+        </section>
+
+        <a href="/" class="back-home">← Volver al Inicio</a>
+    </main>
+
+    <script>
+        function switchTab(formId) {
+            document.querySelectorAll('.form-section').forEach(f => f.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(formId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
